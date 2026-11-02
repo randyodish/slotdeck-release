@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>User Guide | SlotDeck</title>
-  <meta name="description" content="How to use SlotDeck.">
+  <title>User Guide v0.1.2 | SlotDeck</title>
+  <meta name="description" content="User guide for SlotDeck v0.1.2.">
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="assets/css/style.css?v=20261021">
 </head>
@@ -16,105 +16,117 @@
 
   <main class="guide">
     <h1>User Guide</h1>
-    <p class="lead">SlotDeck is a Windows DJ app for managing a west coast swing music library and playing it live.</p>
+    <p class="lead">For SlotDeck v0.1.2, the Windows beta for organizing, previewing, and playing your music locally.</p>
 
     <nav class="toc" aria-label="Contents">
       <ol>
         <li><a href="#layout">The window</a></li>
-        <li><a href="#library">Load your library</a></li>
-        <li><a href="#search">Search and edit tracks</a></li>
+        <li><a href="#library">Load and refresh your library</a></li>
+        <li><a href="#search">Search, columns, and metadata</a></li>
+        <li><a href="#analysis">Analyze BPM and key</a></li>
         <li><a href="#audio">Set up audio outputs</a></li>
         <li><a href="#preview">Preview a track</a></li>
-        <li><a href="#decks">Play on Deck A and B</a></li>
+        <li><a href="#decks">Play on the decks</a></li>
         <li><a href="#automix">Automix queue</a></li>
         <li><a href="#playlists">Playlists and folders</a></li>
         <li><a href="#history">History</a></li>
-        <li><a href="#display">Themes and display</a></li>
+        <li><a href="#updates">Check for updates</a></li>
+        <li><a href="#display">Appearance and full screen</a></li>
       </ol>
     </nav>
 
     <h2 id="layout">The window</h2>
-    <p>The window has three rows:</p>
+    <p>The main window has three rows:</p>
     <ul>
-      <li><strong>Toolbar</strong> (top): load or refresh the library, Automix, Audio Settings, theme, and UI scale.</li>
-      <li><strong>Library</strong> (middle): your tracks, with the Automix queue on the right.</li>
-      <li><strong>Decks</strong> (bottom): Deck A and Deck B, each with its own EQ and volume.</li>
+      <li><strong>Toolbar</strong> (top): load or refresh the library, control Automix, open Settings, and see analysis or preview status.</li>
+      <li><strong>Library</strong> (middle): the Collections pane (All Tracks, playlists, and History) beside the track table.</li>
+      <li><strong>Mixing row</strong> (bottom): Deck A, the Automix queue, and Deck B.</li>
     </ul>
-    <figure><div class="shot">Screenshot: main window</div></figure>
 
-    <h2 id="library">Load your library</h2>
+    <h2 id="library">Load and refresh your library</h2>
     <ol>
-      <li>Click the load button in the toolbar and choose your music folder.</li>
-      <li>SlotDeck scans it and lists your tracks, with a track count above the table.</li>
-      <li>Added new music? Click refresh to rescan the same folder.</li>
+      <li>Click <strong>Load Music Library</strong> and choose a music folder. SlotDeck scans its subfolders for MP3, WAV, FLAC, OGG, M4A, AAC, and WMA files.</li>
+      <li>The track table shows the scanned songs and a track count.</li>
+      <li>After adding, moving, or removing music, click <strong>Refresh Library</strong> to rescan the selected folder. The library does not refresh automatically.</li>
     </ol>
-    <p>SlotDeck remembers your folder and settings and restores them next time you open the app.</p>
+    <p>Your selected folder and supported library settings are saved and restored when SlotDeck starts.</p>
 
-    <h2 id="search">Search and edit tracks</h2>
+    <h2 id="search">Search, columns, and metadata</h2>
     <ul>
-      <li><strong>Search</strong> by title, artist, BPM (beats per minute, the tempo), key, genre, or energy.</li>
-      <li><strong>Choose columns:</strong> right-click any column header to show or hide Title, Artist, Length, BPM, Key, Energy, and Genre. Drag column edges to resize.</li>
-      <li><strong>Edit:</strong> change a track's title, artist, energy, or genre in the table, then click <strong>Save</strong> on that row. Length, BPM, and Key are read-only.</li>
+      <li><strong>Search</strong> by title, artist, BPM (tempo), key, genre, Dance Style, or Role. Dance Style and Role are searchable even when their columns are hidden.</li>
+      <li><strong>Choose columns:</strong> right-click a library table header to show or hide Title, Artist, Length, BPM, Key, Genre, Dance Style, and Role. Drag column edges to resize.</li>
+      <li><strong>Edit metadata:</strong> edit Title, Artist, and Genre in a row; choose Dance Style and Role values from their row controls. Click <strong>Save</strong> to save changes or <strong>Revert</strong> to discard them. Length, BPM, and Key are not directly editable.</li>
     </ul>
-    <figure><div class="shot">Screenshot: library table</div></figure>
+    <p>For MP3 files, saved metadata is written to the file's tags. For other supported formats, Title, Artist, and Genre are kept in SlotDeck's local library data; Dance Style and Role are read-only.</p>
+
+    <h2 id="analysis">Analyze BPM and key</h2>
+    <p>SlotDeck analyzes missing BPM and key values in the background. It fills missing values without replacing BPM or key already present in a track's tags.</p>
+    <ul>
+      <li>Click the toolbar's <strong>Analyze (N)</strong> button to analyze tracks with missing values. While it runs, use <strong>Pause</strong>/<strong>Resume</strong> or <strong>Cancel</strong>.</li>
+      <li>Use a row's Analyze button to analyze just its missing BPM or key. To replace existing values, right-click the row and choose <strong>Re-analyze BPM/Key</strong>.</li>
+      <li>For MP3 files, analyzed BPM and key are written to the file's tags. For other formats, results are kept in SlotDeck's analysis data.</li>
+    </ul>
+    <p>Analysis pauses while audio is playing to protect playback. A tag-write problem is reported in the library; the analyzed value remains available in SlotDeck.</p>
 
     <h2 id="audio">Set up audio outputs</h2>
-    <p>Click <strong>Audio Settings</strong> in the toolbar. SlotDeck uses two separate outputs:</p>
+    <p>Open <strong>Settings</strong> in the toolbar and expand <strong>Audio</strong>. SlotDeck uses two separate outputs:</p>
     <ul>
-      <li><strong>Master:</strong> what the audience hears. Decks A and B play here.</li>
-      <li><strong>Headphones:</strong> what only you hear. Previews play here.</li>
+      <li><strong>Master output:</strong> Deck A and Deck B playback.</li>
+      <li><strong>Headphones output:</strong> library previews.</li>
     </ul>
-    <p>Each selector shows <code>PASS</code> or <code>X</code> to say whether that device works. Use the refresh control if you plug in a new device. While a deck or Automix is playing, the master selector and refresh are locked so the music can't be interrupted.</p>
-    <figure><div class="shot">Screenshot: Audio Settings</div></figure>
+    <p>Each selected device shows whether its format check passed. A format check does not verify audible playback or physical routing. Use <strong>Refresh devices</strong> after connecting or disconnecting an output; refreshing stops preview. Master routing and device refresh are unavailable while a deck or Automix is playing. Changing the headphones output stops the current preview.</p>
 
     <h2 id="preview">Preview a track</h2>
     <p>Preview lets you audition a song in your headphones before playing it for the room.</p>
     <ol>
-      <li>Set a headphones output that shows <code>PASS</code>. Until then, Preview is disabled.</li>
-      <li>Click <strong>Preview</strong> on a track. A progress meter appears on its row.</li>
-      <li>Click <strong>Stop preview</strong>, or preview another track, to stop it.</li>
+      <li>Select a headphones output that passes its format check. Preview is unavailable until one is selected and validated.</li>
+      <li>Click <strong>Preview</strong> on a library or queued track. Previewing a different track stops the current preview.</li>
+      <li>Use the toolbar's Stop control to stop preview. Click the preview track name in the toolbar to reveal that track in the Library.</li>
     </ol>
+    <p>Headphones preview is separate from master playback and is not added to History.</p>
 
-    <h2 id="decks">Play on Deck A and B</h2>
+    <h2 id="decks">Play on the decks</h2>
     <ol>
-      <li>In a track's Action column, click <strong>A</strong> or <strong>B</strong> to load it onto that deck.</li>
-      <li>Click <strong>Play</strong> / <strong>Pause</strong> on the deck. Both decks can play at once.</li>
-      <li>Each deck shows elapsed, remaining, and total time.</li>
-      <li>Click the waveform to jump to that spot, playing or paused.</li>
-      <li>Use each deck's EQ (bass, mid, treble) and volume sliders to shape the sound.</li>
-      <li>Click <strong>Remove</strong> to unload a deck.</li>
+      <li>In a track's Action column, click <strong>A+</strong> or <strong>B+</strong> to load it onto Deck A or Deck B. Loading another track replaces the track on that deck.</li>
+      <li>Use the deck's Play/Pause control. Both decks can play at once.</li>
+      <li>Each deck shows elapsed, remaining, and total time, plus BPM and key when available.</li>
+      <li>Click the waveform to seek to that position. Seeking works while playing or paused.</li>
+      <li>Use the Low, Mid, and High EQ sliders and the volume fader between the decks to adjust each deck.</li>
     </ol>
-    <figure><div class="shot">Screenshot: Deck A and Deck B</div></figure>
 
     <h2 id="automix">Automix queue</h2>
-    <p>Automix plays a list of songs back to back, so you don't have to load each one by hand.</p>
+    <p>Automix plays queued tracks in order on one selected deck.</p>
     <ol>
-      <li>Click <strong>AM+</strong> on a track to add it to the queue on the right.</li>
-      <li>Drag to reorder, preview, or remove queued tracks.</li>
-      <li>Choose which deck Automix uses (Deck A or B). This is locked while it runs.</li>
-      <li>Click <strong>Start</strong>. It's enabled once a library is loaded, the queue has tracks, and the master output shows <code>PASS</code>.</li>
+      <li>Click <strong>AM+</strong> on a library track to add it to the queue in the mixing row.</li>
+      <li>Drag queue items to reorder them. Preview or remove a queued track from its row. Right-click a queued track and choose <strong>AM, Play Next</strong> to move it to the front of the queue.</li>
+      <li>Choose Deck A or B beside the Automix controls. The deck selection is locked while Automix runs.</li>
+      <li>Click <strong>Start automix</strong>. It is available when a library is loaded, the queue is not empty, and the master output passes its format check.</li>
     </ol>
-    <p>If the chosen deck is idle, the first song starts right away. If it already has a song, Automix waits and starts the next one when that song ends. Click <strong>Stop</strong> to end Automix.</p>
+    <p>If the selected deck is empty, the first queued song starts immediately. If it already has a song, Automix waits for that song to finish before continuing. Click <strong>Stop automix</strong> to stop automatic queue playback.</p>
+    <p>While Automix is running, right-click one library or queued track and choose <strong>Mix Now</strong> to start it immediately with a fade from the current track. A track chosen from the queue is removed from the queue; a library track is not added to it. Set the fade duration in <strong>Settings &gt; Automix</strong> (2–16 seconds); this setting applies to Mix Now, not automatic track endings.</p>
 
     <h2 id="playlists">Playlists and folders</h2>
     <ul>
-      <li><strong>Create, rename, duplicate, delete, and export</strong> named playlists. Ctrl-click or Shift-click selects several for batch actions.</li>
-      <li><strong>Open a playlist</strong> to use it like a smaller library: search, preview, load to a deck, add, remove, and reorder songs.</li>
-      <li><strong>Send to Automix:</strong> append a playlist to the queue, or replace the queue with it (you'll be asked to confirm).</li>
-      <li><strong>Import</strong> playlists from <code>.m3u</code> or <code>.m3u8</code> files.</li>
-      <li><strong>Folders</strong> group playlists one level deep. Drag playlists in, or use <strong>Move to folder</strong>.</li>
+      <li>Create, rename, duplicate, delete, and export playlists from the Collections pane. Ctrl-click or Shift-click to select multiple playlists for batch duplicate, delete, or export.</li>
+      <li>Select a playlist to use it as a sub-library: search, preview, load tracks to decks, add or remove songs, and reorder them.</li>
+      <li>Append a playlist to the Automix queue or replace the queue with it. SlotDeck asks you to confirm before replacing.</li>
+      <li>Import <code>.m3u</code> or <code>.m3u8</code> playlists. Exported playlists use the <code>.m3u8</code> format.</li>
+      <li>Use one-level folders to group playlists. Drag playlists into a folder or use <strong>Move to folder</strong>.</li>
     </ul>
 
     <h2 id="history">History</h2>
-    <p>SlotDeck records each set you play automatically. Open History in the Collections pane to review a set, export it to PDF, or delete it.</p>
+    <p>History is shown in the Collections pane. A deck track is recorded after at least one minute of playing time; paused time and headphones preview do not count. Select a set to review its songs, export it to PDF, or delete it. History records cannot be edited.</p>
 
-    <h2 id="display">Themes and display</h2>
+    <h2 id="updates">Check for updates</h2>
+    <p>Open <strong>Settings &gt; Updates</strong> to check for a newer version or turn automatic checks on or off. If an update is available, SlotDeck downloads and verifies the installer before offering the update. Updates are never forced: choose <strong>Restart and update</strong> when you are ready. The in-app install action is available only when Deck A, Deck B, and Automix are stopped, and only for copies installed with the SlotDeck installer.</p>
+
+    <h2 id="display">Appearance and full screen</h2>
     <ul>
-      <li><strong>Theme:</strong> switch between night and day.</li>
-      <li><strong>UI scale:</strong> make the interface larger or smaller from the toolbar.</li>
-      <li><strong>Full screen:</strong> borderless full screen that covers the taskbar.</li>
+      <li><strong>Theme:</strong> choose Light or Dark in <strong>Settings &gt; Appearance</strong>.</li>
+      <li><strong>Scale:</strong> use the plus/minus controls or Ctrl + mouse wheel to scale the interface from 70% to 150%.</li>
+      <li><strong>Full screen:</strong> use the Full Screen control in Appearance or press F11. Full screen is borderless and covers the taskbar.</li>
     </ul>
-    <p>SlotDeck is built to keep playing smoothly while you use other apps on the same computer.</p>
+    <p>Appearance changes apply immediately and reset when SlotDeck restarts.</p>
   </main>
 
   <footer><a class="social-link" href="https://x.com/slotdeckDJ" target="_blank" rel="noopener noreferrer" aria-label="SlotDeck on X (@slotdeckDJ), opens in a new tab">
